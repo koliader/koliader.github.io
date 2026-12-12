@@ -98,8 +98,8 @@ export const content: Record<Lang, Content> = {
         {
           name: 'tellmi',
           about:
-            'Блог платформа с публикации, коментари и администрация. Разделена е на микроуслуги, така че потребителите и публикациите имат отделни бази данни.',
-          stack: 'Go, gRPC, RabbitMQ, Redis, PostgreSQL, OpenTelemetry, Docker Compose, CI с GitHub Actions',
+            'Блог платформа с уеб клиент на Next.js: публикации, коментари и администрация. Разделена е на микроуслуги, така че потребителите и публикациите имат отделни бази данни.',
+          stack: 'Go, Next.js, React, gRPC, RabbitMQ, Redis, PostgreSQL, OpenTelemetry, Docker Compose, CI с GitHub Actions',
           repo: repo('tellmi'),
         },
       ],
@@ -168,8 +168,8 @@ export const content: Record<Lang, Content> = {
         {
           name: 'tellmi',
           about:
-            'A blogging platform with posts, comments and administration. It is split into microservices, so users and posts have separate databases.',
-          stack: 'Go, gRPC, RabbitMQ, Redis, PostgreSQL, OpenTelemetry, Docker Compose, CI on GitHub Actions',
+            'A blogging platform with a Next.js web client: posts, comments and administration. It is split into microservices, so users and posts have separate databases.',
+          stack: 'Go, Next.js, React, gRPC, RabbitMQ, Redis, PostgreSQL, OpenTelemetry, Docker Compose, CI on GitHub Actions',
           repo: repo('tellmi'),
         },
       ],
