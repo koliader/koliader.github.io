@@ -1,0 +1,114 @@
+---
+import { content, contacts, paths, type Lang } from '../data/content';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const langs = Object.keys(paths) as Lang[];
+const url = (path: string) => new URL(path, Astro.site).href;
+const short = (href: string) => href.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={url(paths[lang])} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={url(paths[l])} />)}
+    <link rel="alternate" hreflang="x-default" href={url(paths.bg)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={url(paths[lang])} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:image" content={url(`/og-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="top">
+      <p><strong>{t.name}</strong>, {t.role}<span class="place">{t.location}</span></p>
+      <nav aria-label={t.langNav}>
+        {
+          langs.map((l) => (
+            <a href={paths[l]} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>
+              {content[l].langName}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="hero">
+        <h1>{t.headline}</h1>
+        <p>{t.intro}</p>
+        <div class="actions">
+          <a class="button primary" href={`mailto:${contacts.email}`}>{t.emailButton}</a>
+          <a class="button" href={contacts.github}>{t.githubButton}</a>
+        </div>
+      </div>
+
+      <section aria-labelledby="offer">
+        <h2 id="offer">{t.offer.title}</h2>
+        <table>
+          <thead class="visually-hidden">
+            <tr><th scope="col">{t.offer.task}</th><th scope="col">{t.offer.price}</th></tr>
+          </thead>
+          <tbody>
+            {t.offer.rows.map((row) => <tr><th scope="row">{row.task}</th><td>{row.price}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="note">{t.offer.note}</p>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work">{t.work.title}</h2>
+        <p class="note">{t.work.note}</p>
+        <ul class="projects">
+          {
+            t.work.projects.map((p) => (
+              <li>
+                <h3>{p.name}</h3>
+                <p>{p.about}</p>
+                <p class="stack">{p.stack}</p>
+                <p class="links">
+                  <a href={p.repo}>{short(p.repo)}</a>
+                  {p.demo && <a href={p.demo}>{t.work.demo}<span class="print-only">: {short(p.demo)}</span></a>}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="process">
+        <h2 id="process">{t.process.title}</h2>
+        <ol class="steps">
+          {t.process.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </section>
+    </main>
+
+    <footer aria-labelledby="contact">
+      <h2 id="contact">{t.contact.title}</h2>
+      <dl>
+        <div><dt>{t.contact.email}</dt><dd><a href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
+        <div><dt>Telegram</dt><dd><a href={contacts.telegram}>{short(contacts.telegram)}</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href={contacts.github}>{short(contacts.github)}</a></dd></div>
+      </dl>
+    </footer>
+  </body>
+</html>
