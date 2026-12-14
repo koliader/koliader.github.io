@@ -88,6 +88,13 @@ export const content: Record<Lang, Content> = {
           repo: repo('booking-api'),
         },
         {
+          name: 'lead-flow',
+          about:
+            'Работен процес в n8n за booking-api: всяка резервация става ред в Google Sheets и съобщение в Telegram с чернова на отговор от AI. При срив на някоя услуга изпращането се повтаря.',
+          stack: 'n8n, Google Sheets, Telegram, подписани webhook заявки, Docker Compose; тестове',
+          repo: repo('lead-flow'),
+        },
+        {
           name: 'salon-demo',
           about:
             'Сайт на салон с услуги, цени и форма за записване на час. Демо: салонът е измислен и не е мой клиент.',
@@ -156,6 +163,13 @@ export const content: Record<Lang, Content> = {
             'Online appointment booking for a salon. The same specialist cannot be double-booked: the database itself rejects overlapping times.',
           stack: 'Go, Gin, PostgreSQL, sqlc, JWT, Docker; tests and an OpenAPI description',
           repo: repo('booking-api'),
+        },
+        {
+          name: 'lead-flow',
+          about:
+            'An n8n workflow for booking-api: each booking becomes a Google Sheets row and a Telegram message with an AI draft reply. If a service is down, the delivery is retried.',
+          stack: 'n8n, Google Sheets, Telegram, signed webhooks, Docker Compose; tests',
+          repo: repo('lead-flow'),
         },
         {
           name: 'salon-demo',
