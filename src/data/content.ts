@@ -2,7 +2,7 @@ export type Lang = 'bg' | 'en';
 
 export const contacts = {
   email: 'kyderevyanko@gmail.com',
-  telegram: 'https://t.me/alwyswnnasleep',
+  telegram: 'https://t.me/kolia_derevianko',
   github: 'https://github.com/koliader',
 };
 
