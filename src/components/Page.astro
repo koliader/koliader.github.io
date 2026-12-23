@@ -74,6 +74,25 @@ const short = (href: string) => href.replace(/^https:\/\//, '').replace(/\/$/, '
         <p class="note">{t.offer.note}</p>
       </section>
 
+      <section aria-labelledby="experience">
+        <h2 id="experience">{t.experience.title}</h2>
+        <ul class="projects">
+          {
+            t.experience.items.map((e) => (
+              <li>
+                <h3>{e.name}</h3>
+                <p>{e.period}</p>
+                <p>{e.about}</p>
+                <p class="stack">{e.stack}</p>
+                <p class="links">
+                  <a href={e.link}>{short(e.link)}</a>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
       <section aria-labelledby="work">
         <h2 id="work">{t.work.title}</h2>
         <p class="note">{t.work.note}</p>
@@ -87,6 +106,7 @@ const short = (href: string) => href.replace(/^https:\/\//, '').replace(/\/$/, '
                 <p class="links">
                   <a href={p.repo}>{short(p.repo)}</a>
                   {p.demo && <a href={p.demo}>{t.work.demo}<span class="print-only">: {short(p.demo)}</span></a>}
+                  {p.video && <a href={p.video}>{t.work.video}<span class="print-only">: {short(p.video)}</span></a>}
                 </p>
               </li>
             ))

@@ -6,6 +6,9 @@ export const contacts = {
   github: 'https://github.com/koliader',
 };
 
+const abroads = 'https://abroads.biz/en';
+const newl = 'https://newl-security.space';
+
 export const paths: Record<Lang, string> = { bg: '/', en: '/en/' };
 
 interface Project {
@@ -14,6 +17,15 @@ interface Project {
   stack: string;
   repo: string;
   demo?: string;
+  video?: string;
+}
+
+interface Experience {
+  name: string;
+  period: string;
+  about: string;
+  stack: string;
+  link: string;
 }
 
 interface Content {
@@ -36,13 +48,15 @@ interface Content {
     rows: { task: string; price: string }[];
     note: string;
   };
-  work: { title: string; note: string; demo: string; projects: Project[] };
+  experience: { title: string; items: Experience[] };
+  work: { title: string; note: string; demo: string; video: string; projects: Project[] };
   process: { title: string; steps: string[] };
   contact: { title: string; email: string };
 }
 
 const repo = (name: string) => `${contacts.github}/${name}`;
 const salonDemo = 'https://koliader.github.io/salon-demo/';
+const leadFlowVideo = 'https://koliader.github.io/lead-flow.mp4';
 
 export const content: Record<Lang, Content> = {
   bg: {
@@ -75,10 +89,32 @@ export const content: Record<Lang, Content> = {
       ],
       note: 'Точната цена и срокът се уточняват, след като опишете задачата, и преди да започна работа.',
     },
+    experience: {
+      title: 'Опит',
+      items: [
+        {
+          name: 'Abroads',
+          period: 'юли 2023 – април 2025, платена работа',
+          about:
+            'Платформа за хора, които се местят в чужбина: каталог с услуги и специалисти, ръководства и общност. Изградих платформата и след това пренаписах бекенда от NestJS на Go.',
+          stack: 'Go, Gin, PostgreSQL, NestJS, Next.js, TypeScript',
+          link: abroads,
+        },
+        {
+          name: 'newl',
+          period: 'ноември – декември 2026, технически ръководител на екип от 5 души',
+          about:
+            'Работещ скенер, който показва какво изпраща един сайт на тракери преди и след съгласието за бисквитки. Водих екипа от хакатон идея до работещ продукт и направих по-голямата част от фронтенда и бекенда.',
+          stack: 'Go, PostgreSQL, Next.js, Python, Playwright',
+          link: newl,
+        },
+      ],
+    },
     work: {
       title: 'Проекти, чийто код можете да проверите',
       note: 'Това са мои собствени проекти, не клиентски поръчки.',
       demo: 'Отворете демото',
+      video: 'Гледайте видеото (1:28)',
       projects: [
         {
           name: 'booking-api',
@@ -93,6 +129,7 @@ export const content: Record<Lang, Content> = {
             'Работен процес в n8n за booking-api: всяка резервация става ред в Google Sheets и съобщение в Telegram с чернова на отговор от AI. При срив на някоя услуга изпращането се повтаря.',
           stack: 'n8n, Google Sheets, Telegram, подписани webhook заявки, Docker Compose; тестове',
           repo: repo('lead-flow'),
+          video: leadFlowVideo,
         },
         {
           name: 'salon-demo',
@@ -152,10 +189,32 @@ export const content: Record<Lang, Content> = {
       ],
       note: 'You get the exact price and deadline after you describe the task, before I start working.',
     },
+    experience: {
+      title: 'Experience',
+      items: [
+        {
+          name: 'Abroads',
+          period: 'Jul 2023 – Apr 2025, paid work',
+          about:
+            'A platform for people moving abroad: a directory of services and specialists, guides and a community. I built the platform, then rewrote its backend from NestJS to Go.',
+          stack: 'Go, Gin, PostgreSQL, NestJS, Next.js, TypeScript',
+          link: abroads,
+        },
+        {
+          name: 'newl',
+          period: 'Nov – Dec 2026, tech lead of a team of 5',
+          about:
+            'A live scanner that shows what a website sends to trackers before and after cookie consent. I led the team from a hackathon idea to a working product and built most of the frontend and backend.',
+          stack: 'Go, PostgreSQL, Next.js, Python, Playwright',
+          link: newl,
+        },
+      ],
+    },
     work: {
       title: 'Projects whose code you can check',
       note: 'These are my own projects, not client work.',
       demo: 'Open the demo',
+      video: 'Watch the video (1:28)',
       projects: [
         {
           name: 'booking-api',
@@ -170,6 +229,7 @@ export const content: Record<Lang, Content> = {
             'An n8n workflow for booking-api: each booking becomes a Google Sheets row and a Telegram message with an AI draft reply. If a service is down, the delivery is retried.',
           stack: 'n8n, Google Sheets, Telegram, signed webhooks, Docker Compose; tests',
           repo: repo('lead-flow'),
+          video: leadFlowVideo,
         },
         {
           name: 'salon-demo',
