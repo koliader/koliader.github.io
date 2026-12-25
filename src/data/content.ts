@@ -17,7 +17,7 @@ interface Project {
   stack: string;
   repo: string;
   demo?: string;
-  video?: string;
+  video?: { url: string; length: string };
 }
 
 interface Experience {
@@ -56,7 +56,8 @@ interface Content {
 
 const repo = (name: string) => `${contacts.github}/${name}`;
 const salonDemo = 'https://koliader.github.io/salon-demo/';
-const leadFlowVideo = 'https://koliader.github.io/lead-flow-technical.mp4';
+const leadFlowVideo = { url: 'https://koliader.github.io/lead-flow-technical.mp4', length: '1:12' };
+const shopRepairVideo = (lang: Lang) => ({ url: `https://koliader.github.io/shop-repair-${lang}.mp4`, length: '1:19' });
 
 export const content: Record<Lang, Content> = {
   bg: {
@@ -114,8 +115,16 @@ export const content: Record<Lang, Content> = {
       title: 'Проекти, чийто код можете да проверите',
       note: 'Това са мои собствени проекти, не клиентски поръчки.',
       demo: 'Отворете демото',
-      video: 'Гледайте видеото (1:12)',
+      video: 'Гледайте видеото',
       projects: [
+        {
+          name: 'Онлайн магазин: открити и поправени повреди',
+          about:
+            'Магазинът изглеждаше наред, но вземаше 0 € за доставка, а съобщенията от формата за контакт не стигаха до собственика. Открих и двете причини, поправих първо копие, после магазина, и пуснах отново същите 4 проверки в браузър. Преди: минава 1. След: минават и 4-те. Учебен проект: магазинът е измислен и го повредих нарочно.',
+          stack: 'WordPress, WooCommerce, PHP, Docker Compose, Playwright',
+          repo: repo('woo-repair-demo'),
+          video: shopRepairVideo('bg'),
+        },
         {
           name: 'booking-api',
           about:
@@ -214,8 +223,16 @@ export const content: Record<Lang, Content> = {
       title: 'Projects whose code you can check',
       note: 'These are my own projects, not client work.',
       demo: 'Open the demo',
-      video: 'Watch the video (1:12)',
+      video: 'Watch the video',
       projects: [
+        {
+          name: 'An online shop, repaired',
+          about:
+            'The shop looked fine, but it charged 0 for delivery, and messages from the contact form never reached the owner. I found both causes, repaired a copy first, then the shop, and ran the same 4 browser tests again. Before: 1 passed. After: all 4. Practice project: the shop is made up and I broke it on purpose.',
+          stack: 'WordPress, WooCommerce, PHP, Docker Compose, Playwright',
+          repo: repo('woo-repair-demo'),
+          video: shopRepairVideo('en'),
+        },
         {
           name: 'booking-api',
           about:

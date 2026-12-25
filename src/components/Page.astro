@@ -106,7 +106,7 @@ const short = (href: string) => href.replace(/^https:\/\//, '').replace(/\/$/, '
                 <p class="links">
                   <a href={p.repo}>{short(p.repo)}</a>
                   {p.demo && <a href={p.demo}>{t.work.demo}<span class="print-only">: {short(p.demo)}</span></a>}
-                  {p.video && <a href={p.video}>{t.work.video}<span class="print-only">: {short(p.video)}</span></a>}
+                  {p.video && <a href={p.video.url}>{t.work.video} ({p.video.length})<span class="print-only">: {short(p.video.url)}</span></a>}
                 </p>
               </li>
             ))
