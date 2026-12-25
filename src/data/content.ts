@@ -56,7 +56,7 @@ interface Content {
 
 const repo = (name: string) => `${contacts.github}/${name}`;
 const salonDemo = 'https://koliader.github.io/salon-demo/';
-const leadFlowVideo = 'https://koliader.github.io/lead-flow.mp4';
+const leadFlowVideo = 'https://koliader.github.io/lead-flow-technical.mp4';
 
 export const content: Record<Lang, Content> = {
   bg: {
@@ -114,7 +114,7 @@ export const content: Record<Lang, Content> = {
       title: 'Проекти, чийто код можете да проверите',
       note: 'Това са мои собствени проекти, не клиентски поръчки.',
       demo: 'Отворете демото',
-      video: 'Гледайте видеото (1:28)',
+      video: 'Гледайте видеото (1:12)',
       projects: [
         {
           name: 'booking-api',
@@ -214,7 +214,7 @@ export const content: Record<Lang, Content> = {
       title: 'Projects whose code you can check',
       note: 'These are my own projects, not client work.',
       demo: 'Open the demo',
-      video: 'Watch the video (1:28)',
+      video: 'Watch the video (1:12)',
       projects: [
         {
           name: 'booking-api',
