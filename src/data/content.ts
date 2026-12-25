@@ -58,6 +58,7 @@ const repo = (name: string) => `${contacts.github}/${name}`;
 const salonDemo = 'https://koliader.github.io/salon-demo/';
 const leadFlowVideo = { url: 'https://koliader.github.io/lead-flow-technical.mp4', length: '1:12' };
 const shopRepairVideo = (lang: Lang) => ({ url: `https://koliader.github.io/shop-repair-${lang}.mp4`, length: '1:19' });
+const aiAppVideo = { url: 'https://koliader.github.io/ai-app-repair-en.mp4', length: '1:15' };
 
 export const content: Record<Lang, Content> = {
   bg: {
@@ -124,6 +125,14 @@ export const content: Record<Lang, Content> = {
           stack: 'WordPress, WooCommerce, PHP, Docker Compose, Playwright',
           repo: repo('woo-repair-demo'),
           video: shopRepairVideo('bg'),
+        },
+        {
+          name: 'Сайт за резервации, направен с AI: проверен и поправен',
+          about:
+            'Сайтът изглеждаше готов, но след отменена резервация двама души можеха да платят за едно и също място. С помощта на Claude Code открих 13 проблема, поправих ги и пуснах отново същите 31 теста. Преди: минават 18. След: минават всичките 31. Учебен проект: бизнесът е измислен, а първата версия написа Claude Code.',
+          stack: 'Next.js, React, TypeScript, PostgreSQL, Docker Compose, Playwright',
+          repo: repo('ai-app-repair-demo'),
+          video: aiAppVideo,
         },
         {
           name: 'booking-api',
@@ -232,6 +241,14 @@ export const content: Record<Lang, Content> = {
           stack: 'WordPress, WooCommerce, PHP, Docker Compose, Playwright',
           repo: repo('woo-repair-demo'),
           video: shopRepairVideo('en'),
+        },
+        {
+          name: 'A booking website built with AI, checked and repaired',
+          about:
+            'The website looked finished, but after a cancellation two people could pay for the same place. I found 13 problems with the help of Claude Code, repaired them and ran the same 31 tests again. Before: 18 passed. After: all 31. Practice project: the business is made up, and Claude Code wrote the first version.',
+          stack: 'Next.js, React, TypeScript, PostgreSQL, Docker Compose, Playwright',
+          repo: repo('ai-app-repair-demo'),
+          video: aiAppVideo,
         },
         {
           name: 'booking-api',
